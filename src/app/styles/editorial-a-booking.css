@@ -1,0 +1,259 @@
+/*
+ * Direction A ("Editorial Salon") for the booking wizard
+ * (/salons/:id/book) and the "request sent" screen.
+ * It uses the --ea-* tokens from editorial-a.css and only changes the look:
+ * the layout and behavior stay in booking-flow.css.
+ * Remove this file and its import to go back.
+ */
+
+/* ---------- Header ---------- */
+.bk-page .bk-header h1 {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+/* The comb line from the home hero, under the page title. */
+.bk-page .bk-header h1::after,
+.bk-sent-card h1::after {
+  display: block;
+  width: 140px;
+  height: 12px;
+  margin-top: 14px;
+  background:
+    linear-gradient(var(--ea-champagne), var(--ea-champagne)) top left / 100%
+      2px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--ea-champagne) 0 1.5px,
+        transparent 1.5px 8px
+      )
+      left 0 top 2px / 100% 10px no-repeat;
+  content: "";
+  mask-image: linear-gradient(90deg, #000 62%, transparent);
+}
+
+.bk-page .bk-back:hover {
+  color: var(--primary);
+}
+
+/* ---------- Stepper ---------- */
+.bk-page .bk-step:not(:last-child)::after {
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ea-champagne) 60%, var(--border)) 0 6px,
+    transparent 6px 11px
+  );
+}
+
+.bk-page .bk-step.is-done:not(:last-child)::after {
+  background: var(--primary);
+}
+
+.bk-page .bk-step-dot {
+  border-color: color-mix(in srgb, var(--ea-champagne) 55%, var(--border));
+}
+
+.bk-page .bk-step.is-current .bk-step-dot {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ea-champagne) 30%, transparent);
+}
+
+.bk-page .bk-step.is-current .bk-step-label {
+  color: var(--ea-ink);
+  font-weight: var(--weight-bold);
+}
+
+/* ---------- Step panel ---------- */
+.bk-page .bk-panel {
+  border-radius: 26px;
+  box-shadow: var(--ea-lift);
+}
+
+.bk-page .bk-step-title {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+.bk-page .bk-actions {
+  border-top-color: color-mix(in srgb, var(--ea-champagne) 40%, var(--border));
+}
+
+/* ---------- Services and professionals ---------- */
+.bk-page :is(.bk-service, .bk-pro) {
+  border-radius: 18px;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast),
+    box-shadow var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.bk-page :is(.bk-service, .bk-pro):hover {
+  border-color: color-mix(in srgb, var(--ea-champagne) 70%, var(--border));
+  box-shadow: 0 10px 24px rgba(59, 35, 53, 0.08);
+  transform: translateY(-2px);
+}
+
+.bk-page :is(.bk-service, .bk-pro).is-selected {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 7%, var(--card));
+  box-shadow: 0 0 0 1px var(--primary);
+  transform: none;
+}
+
+.bk-page .bk-service-check {
+  border-radius: 7px;
+}
+
+.bk-page .bk-service-meta b {
+  color: var(--ea-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg, 1.125rem);
+}
+
+.bk-page .bk-pro.is-selected .bk-avatar {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 3.5px var(--ea-champagne);
+}
+
+.bk-page .bk-avatar-any {
+  background: linear-gradient(135deg, var(--primary), var(--ea-champagne));
+}
+
+/* ---------- Day and time ---------- */
+.bk-page .bk-date {
+  border-radius: 16px;
+}
+
+.bk-page .bk-date:hover {
+  border-color: color-mix(in srgb, var(--ea-champagne) 70%, var(--border));
+}
+
+.bk-page .bk-date.is-selected {
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.bk-page .bk-date strong {
+  font-family: var(--font-display);
+}
+
+/* "Morning ———" : the group name, then a thin champagne line. */
+.bk-page .bk-slot-groups h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+}
+
+.bk-page .bk-slot-groups h3::after {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--ea-champagne) 50%, transparent);
+  content: "";
+}
+
+.bk-page .bk-slots {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px;
+}
+
+.bk-page .bk-slot {
+  min-height: 52px;
+  border-radius: 14px;
+}
+
+.bk-page .bk-slot:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, var(--card));
+}
+
+.bk-page .bk-slot.is-selected {
+  background: var(--primary);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+/* ---------- Summary: a printed receipt ---------- */
+.bk-page .bk-summary {
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--ea-blush) 75%, transparent),
+      transparent 55%
+    ),
+    var(--card);
+  box-shadow: var(--ea-lift);
+}
+
+.bk-page .bk-summary h2 {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+.bk-page .bk-summary-services {
+  border-block: 1.5px dashed
+    color-mix(in srgb, var(--ea-champagne) 60%, var(--border));
+}
+
+.bk-page .bk-summary-services b {
+  font-family: var(--font-display);
+}
+
+.bk-page .bk-summary-facts dt svg {
+  color: var(--primary);
+}
+
+.bk-page .bk-summary-total {
+  border-top: 1.5px dashed
+    color-mix(in srgb, var(--ea-champagne) 60%, var(--border));
+}
+
+.bk-page .bk-summary-total strong {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+/* ---------- Request sent ---------- */
+.bk-sent-card {
+  border-radius: 28px;
+  box-shadow: var(--ea-lift);
+}
+
+.bk-sent-card h1 {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+.bk-sent-card h1::after {
+  margin-inline: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent);
+}
+
+.bk-sent-steps li {
+  border-radius: 16px;
+}
+
+/* ---------- Arabic ---------- */
+:root[lang|="ar"] .bk-page :is(.bk-header h1, .bk-step-title, .bk-summary h2),
+:root[lang|="ar"] .bk-sent-card h1 {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+:root[dir="rtl"] .bk-page .bk-header h1::after {
+  mask-image: linear-gradient(270deg, #000 62%, transparent);
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bk-page :is(.bk-service, .bk-pro) {
+    transition: none;
+  }
+
+  .bk-page :is(.bk-service, .bk-pro):hover {
+    transform: none;
+  }
+}

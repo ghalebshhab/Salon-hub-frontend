@@ -26,7 +26,7 @@ import ErrorPage from "../../../shared/components/ErrorPage.jsx";
 import classifyError from "../../../shared/errors/classifyError.js";
 import t from "../../../shared/i18n/t.js";
 
-import SalonPageSkeleton from "../components/SalonPageSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 function PageSection({ id, eyebrow, title, intro, children }) {
   return (
@@ -58,7 +58,7 @@ function SalonDetails() {
     loggedIn && Boolean(salon),
   );
 
-  if (loading) return <SalonPageSkeleton />;
+  if (loading) return <LogoLoader />;
 
   if (!salon) {
     // A missing, closed or blocked salon looks the same to visitors.

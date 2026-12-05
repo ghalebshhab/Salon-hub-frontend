@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import useAuth from "../../../shared/auth/useAuth.js";
-import { CommunityProfileSkeleton } from "../components/CommunitySkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import ReportDialog from "../../moderation/components/ReportDialog.jsx";
 import CommunityProfileAbout from "../components/CommunityProfileAbout.jsx";
 import CommunityProfileActivity from "../components/CommunityProfileActivity.jsx";
@@ -25,7 +25,7 @@ export default function CommunityProfile() {
   });
 
   if (profileState.loading && !profileState.profile) {
-    return <CommunityProfileSkeleton />;
+    return <LogoLoader />;
   }
   if (profileState.error || !profileState.profile) {
     return (

@@ -9,6 +9,7 @@ import {
 } from "../model/payment.js";
 import t from "../../../shared/i18n/t.js";
 import { dateLocale } from "../../../shared/i18n/language.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 const DATE_TIME = new Intl.DateTimeFormat(dateLocale(), {
   day: "numeric",
@@ -70,10 +71,8 @@ export default function ReceiptDialog({ bookingId, onClose }) {
         </div>
 
         {loading && (
-          <div className="receipt-body" aria-busy="true">
-            <span className="skeleton-block receipt-skeleton" />
-            <span className="skeleton-block receipt-skeleton short" />
-            <span className="skeleton-block receipt-skeleton" />
+          <div className="receipt-body">
+            <LogoLoader variant="section" compact />
           </div>
         )}
 

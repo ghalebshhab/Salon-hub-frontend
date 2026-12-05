@@ -4,14 +4,14 @@ import Button from "../../../shared/components/Button.jsx";
 import ErrorPage from "../../../shared/components/ErrorPage.jsx";
 import classifyError from "../../../shared/errors/classifyError.js";
 import t from "../../../shared/i18n/t.js";
-import { ServiceFormSkeleton } from "../components/ServicesPageSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
 function EditSalonService() {
   const { formData, error, loading, submitting, handleChange, handleSubmit } =
     useEditSalonService();
 
-  if (loading) return <ServiceFormSkeleton edit />;
+  if (loading) return <LogoLoader />;
 
   if (error) return <ErrorPage kind={classifyError(error)} />;
 

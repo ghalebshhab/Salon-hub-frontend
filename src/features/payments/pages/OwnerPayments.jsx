@@ -23,6 +23,7 @@ import {
 } from "../model/payment.js";
 import t from "../../../shared/i18n/t.js";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 function Kpi({
   icon: Icon,
@@ -41,16 +42,6 @@ function Kpi({
       <strong className="pay-kpi-value">{value}</strong>
       {detail && <small className="pay-kpi-detail">{t(detail)}</small>}
     </article>
-  );
-}
-
-function KpiSkeleton() {
-  return (
-    <div className="pay-kpis" aria-busy="true">
-      {Array.from({ length: 6 }, (_, index) => (
-        <span key={index} className="skeleton-block pay-kpi-skeleton" />
-      ))}
-    </div>
   );
 }
 
@@ -118,7 +109,7 @@ export default function OwnerPayments() {
       </p>
 
       {summaryLoading ? (
-        <KpiSkeleton />
+        <LogoLoader variant="section" />
       ) : summaryError || !summary ? (
         <div className="empty-state">
           <Wallet size={28} aria-hidden="true" />
@@ -199,10 +190,7 @@ export default function OwnerPayments() {
           </header>
 
           {outstandingLoading ? (
-            <div className="pay-panel-skeleton" aria-busy="true">
-              <span className="skeleton-block" />
-              <span className="skeleton-block" />
-            </div>
+            <LogoLoader variant="section" compact />
           ) : outstanding.length === 0 ? (
             <div className="pay-empty">
               <strong>{t("All settled")}</strong>
@@ -288,10 +276,7 @@ export default function OwnerPayments() {
           <PaymentSettingsPanel salonId={salon.id} />
         ) : (
           <section className="pay-panel">
-            <div className="pay-panel-skeleton" aria-busy="true">
-              <span className="skeleton-block" />
-              <span className="skeleton-block" />
-            </div>
+            <LogoLoader variant="section" compact />
           </section>
         )}
       </div>

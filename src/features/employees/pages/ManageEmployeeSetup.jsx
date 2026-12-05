@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { CalendarClock, Plus, Scissors, Trash2 } from "lucide-react";
 import { useParams } from "react-router-dom";
-import { EmployeeSetupSkeleton } from "../components/EmployeesPageSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import EmployeeTimeOffPanel from "../components/EmployeeTimeOffPanel.jsx";
 import useManageEmployeeSetup, {
   WEEK_DAYS,
@@ -43,7 +43,7 @@ function ManageEmployeeSetup() {
     [periods],
   );
 
-  if (loading) return <EmployeeSetupSkeleton />;
+  if (loading) return <LogoLoader />;
   if (error || !capabilities || !schedule) {
     return (
       <ErrorPage

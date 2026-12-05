@@ -1,7 +1,7 @@
 import useHiringPosts from "../hooks/useHiringPosts.js";
 
 import HiringPostCard from "../components/HiringPostCard.jsx";
-import { HiringCardsBones } from "../components/HiringSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import EmptyState from "../../../shared/components/EmptyState.jsx";
 import t from "../../../shared/i18n/t.js";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
@@ -17,7 +17,7 @@ function HiringPosts() {
       </div>
 
       {loading ? (
-        <HiringCardsBones />
+        <LogoLoader variant="section" />
       ) : posts.length === 0 ? (
         <EmptyState
           title={t("No open hiring posts")}

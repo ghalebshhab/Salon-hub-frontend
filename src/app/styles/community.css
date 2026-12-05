@@ -896,81 +896,6 @@
   cursor: pointer;
 }
 
-.community-page .community-feed-skeletons {
-  display: grid;
-  gap: 14px;
-}
-
-.community-page .community-feed-skeleton {
-  display: grid;
-  gap: 12px;
-  padding: 19px;
-  border: 1px solid var(--border);
-  border-radius: var(--community-radius);
-  background: var(--card);
-}
-
-.community-page .community-skeleton-author {
-  display: flex;
-  gap: 11px;
-  align-items: center;
-}
-
-.community-page .community-skeleton-author > span {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  border-radius: 50%;
-}
-
-.community-page .community-skeleton-author > div {
-  display: grid;
-  width: min(180px, 45%);
-  gap: 7px;
-}
-
-.community-page .community-skeleton-author i,
-.community-page .community-skeleton-line,
-.community-page .community-skeleton-block {
-  display: block;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--muted) 13%, var(--card));
-  animation: community-skeleton-pulse 1.4s ease-in-out infinite alternate;
-}
-
-.community-page .community-skeleton-author i:first-child {
-  width: 70%;
-  height: 9px;
-}
-
-.community-page .community-skeleton-author i:last-child {
-  width: 48%;
-  height: 7px;
-}
-
-.community-page .community-skeleton-line {
-  width: 92%;
-  height: 8px;
-}
-
-.community-page .community-skeleton-line.is-short {
-  width: 64%;
-}
-
-.community-page .community-skeleton-block {
-  height: 100px;
-  border-radius: 12px;
-}
-
-@keyframes community-skeleton-pulse {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 .community-page :is(a, button, input, textarea):focus-visible {
   outline: 2px solid var(--focus-outline);
   outline-offset: 2px;
@@ -1339,11 +1264,7 @@
   .community-page .community-action.active svg,
   .community-page .community-modal-backdrop,
   .community-page .community-likes-dialog,
-  .community-page .community-spinning,
-  .community-page .community-skeleton-author i,
-  .community-page .community-skeleton-author > span,
-  .community-page .community-skeleton-line,
-  .community-page .community-skeleton-block {
+  .community-page .community-spinning {
     transition: none;
     animation: none;
   }
@@ -1784,8 +1705,7 @@
 
 .community-page .community-composer,
 .community-page .community-post-card,
-.community-page .community-feed-error,
-.community-page .community-feed-skeleton {
+.community-page .community-feed-error {
   border: 1px solid var(--border);
   border-radius: 13px;
   background: var(--card);
@@ -1969,83 +1889,6 @@
   padding: 16px;
   color: var(--danger);
   line-height: 1.5;
-}
-
-.community-page .community-feed-skeletons {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.community-page .community-feed-skeleton {
-  padding: 18px;
-}
-
-.community-page .community-skeleton-author {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.community-page .community-skeleton-author > span {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-}
-
-.community-page .community-skeleton-author > div {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.community-page .community-skeleton-author i,
-.community-page .community-skeleton-line,
-.community-page .community-skeleton-block {
-  display: block;
-  border-radius: 7px;
-}
-
-.community-page .community-skeleton-author i:first-child {
-  width: 135px;
-  height: 10px;
-}
-
-.community-page .community-skeleton-author i:last-child {
-  width: 92px;
-  height: 8px;
-}
-
-.community-page .community-skeleton-line {
-  width: 92%;
-  height: 10px;
-  margin: 9px 0;
-}
-
-.community-page .community-skeleton-line.is-short {
-  width: 64%;
-}
-
-.community-page .community-skeleton-block {
-  width: 100%;
-  aspect-ratio: 16 / 7;
-  margin-top: 16px;
-}
-
-.community-page .community-skeleton-author i,
-.community-page .community-skeleton-author > span,
-.community-page .community-skeleton-line,
-.community-page .community-skeleton-block {
-  background: linear-gradient(90deg, var(--border), var(--bg), var(--border));
-  background-size: 200% 100%;
-  animation: community-skeleton-shimmer 1.5s ease-in-out infinite;
-}
-
-@keyframes community-skeleton-shimmer {
-  to {
-    background-position: -200% 0;
-  }
 }
 
 .community-page .community-spinning {
@@ -2240,15 +2083,6 @@
 
   .community-page .community-discovery-heading h2 {
     font-size: var(--text-base);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .community-page .community-skeleton-author i,
-  .community-page .community-skeleton-author > span,
-  .community-page .community-skeleton-line,
-  .community-page .community-skeleton-block {
-    animation: none;
   }
 }
 
@@ -2549,8 +2383,7 @@
 .community-page .community-composer,
 .community-page .community-post-card,
 .community-page .community-empty,
-.community-page .community-feed-error,
-.community-page .community-feed-skeleton {
+.community-page .community-feed-error {
   border: 1px solid var(--border);
   border-radius: var(--community-panel-radius);
   background: var(--card);
@@ -3088,8 +2921,7 @@
   font-weight: var(--weight-bold);
 }
 
-.community-profile-post-list,
-.community-profile-post-skeletons {
+.community-profile-post-list {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -3167,43 +2999,6 @@
 .community-profile-load-more {
   align-self: center;
   min-width: 170px;
-}
-
-.community-profile-post-skeleton {
-  display: grid;
-  gap: 11px;
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--community-profile-radius);
-  background: var(--card);
-}
-
-.community-profile-post-skeleton :is(span, i, b) {
-  display: block;
-  border-radius: 8px;
-  background: linear-gradient(90deg, var(--border), var(--bg), var(--border));
-  background-size: 200% 100%;
-  animation: community-skeleton-shimmer 1.5s ease-in-out infinite;
-}
-
-.community-profile-post-skeleton span {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-}
-
-.community-profile-post-skeleton i {
-  width: 88%;
-  height: 10px;
-}
-
-.community-profile-post-skeleton i:nth-child(3) {
-  width: 60%;
-}
-
-.community-profile-post-skeleton b {
-  width: 100%;
-  height: 120px;
 }
 
 .community-profile-inline-error {

@@ -11,19 +11,7 @@ import {
   visibleServices,
 } from "../model/serviceMenu.js";
 import t from "../../../shared/i18n/t.js";
-
-function MenuSkeleton() {
-  return (
-    <ul className="menu-list" aria-hidden="true">
-      {[0, 1, 2].map((item) => (
-        <li className="menu-item is-skeleton" key={item}>
-          <span className="menu-skeleton-line is-wide" />
-          <span className="menu-skeleton-line" />
-        </li>
-      ))}
-    </ul>
-  );
-}
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 /**
  * The salon's services as a menu. Customers add services to one visit and
@@ -54,7 +42,7 @@ function SalonServicesList({ salonId, booking = null }) {
         : [...ids, service.id],
     );
 
-  if (loading) return <MenuSkeleton />;
+  if (loading) return <LogoLoader variant="section" />;
 
   if (error && !services.length) {
     return (

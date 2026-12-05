@@ -19,7 +19,7 @@ import {
 import BookingViewTabs from "../components/customer/BookingViewTabs.jsx";
 import useI18n from "../../../shared/i18n/useI18n.js";
 import CustomerBookingCard from "../components/customer/CustomerBookingCard.jsx";
-import MyBookingsSkeleton from "../components/customer/MyBookingsSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import ReceiptDialog from "../../payments/components/ReceiptDialog.jsx";
 import ChangePaymentMethodDialog from "../../payments/components/ChangePaymentMethodDialog.jsx";
 import usePaymentMethodChange from "../../payments/hooks/usePaymentMethodChange.js";
@@ -142,7 +142,7 @@ function MyBookings() {
 
       <div id="mb-panel" role="tabpanel" aria-labelledby={`mb-tab-${view}`}>
         {loading && bookings.length === 0 ? (
-          <MyBookingsSkeleton />
+          <LogoLoader variant="section" />
         ) : visible.length === 0 ? (
           <div className="mb-empty">
             <span className="mb-empty-icon" aria-hidden="true">

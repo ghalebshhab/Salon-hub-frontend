@@ -13,6 +13,7 @@ import { ASSISTANT_NAME } from "../../assistant/model/assistantIdentity.js";
 import useAssistant from "../../assistant/hooks/useAssistant.js";
 import useAssistantInsights from "../../assistant/hooks/useAssistantInsights.js";
 import t from "../../../shared/i18n/t.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 // The server writes the seat count inside the owner summary sentence.
 function summaryText(summary) {
@@ -180,7 +181,8 @@ export default function AssistantPicksSection() {
       <ScrollReveal delay={90} className="lamsa-picks-grid">
         <div className="lamsa-picks-main">
           {status === "loading" && (
-            <div className="lamsa-picks-skeleton" aria-hidden="true" />
+            // The AI answer can be slow: the page does not wait for it.
+            <LogoLoader variant="section" joinPage={false} />
           )}
           {status === "error" && (
             <p className="lamsa-picks-empty">

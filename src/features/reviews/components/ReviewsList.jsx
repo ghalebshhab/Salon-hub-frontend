@@ -13,28 +13,7 @@ import {
   visibleReviews,
 } from "../model/salonReviews.js";
 import t from "../../../shared/i18n/t.js";
-
-function ReviewsSkeleton() {
-  return (
-    <div className="rv" aria-hidden="true">
-      <div className="rv-overview is-skeleton">
-        <span className="rv-skeleton-line is-big" />
-        {[0, 1, 2, 3, 4].map((item) => (
-          <span className="rv-skeleton-line" key={item} />
-        ))}
-      </div>
-      <div className="rv-feed">
-        {[0, 1].map((item) => (
-          <div className="rv-card is-skeleton" key={item}>
-            <span className="rv-skeleton-line is-short" />
-            <span className="rv-skeleton-line" />
-            <span className="rv-skeleton-line" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 /**
  * Guest reviews on the salon page: a score card with a star breakdown
@@ -56,7 +35,7 @@ function ReviewsList({ salonId }) {
     [reviews, stars, sort],
   );
 
-  if (loading) return <ReviewsSkeleton />;
+  if (loading) return <LogoLoader variant="section" />;
 
   if (error && !reviews.length) {
     return (

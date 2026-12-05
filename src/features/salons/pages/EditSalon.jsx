@@ -10,7 +10,7 @@ import {
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import SalonCoverPlaceholder from "../components/SalonCoverPlaceholder.jsx";
-import { EditSalonSkeleton } from "../components/OwnerSalonSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import SalonWorkGallery from "../../media/components/SalonWorkGallery.jsx";
 import { optimizedCloudinaryImage } from "../../media/model/cloudinaryMedia.js";
 import ReviewsList from "../../reviews/components/ReviewsList.jsx";
@@ -40,7 +40,7 @@ export default function EditSalon() {
   const [uploadedImage, setUploadedImage] = useState("");
   const editor = useEditSalon();
 
-  if (editor.loading) return <EditSalonSkeleton />;
+  if (editor.loading) return <LogoLoader />;
   if (!editor.salon) return <ErrorPage kind="notFound" />;
 
   const { salon, form } = editor;

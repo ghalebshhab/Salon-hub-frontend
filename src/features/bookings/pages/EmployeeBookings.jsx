@@ -16,7 +16,7 @@ import {
 import { CalendarDays, Clock, MapPin, Phone, Scissors } from "lucide-react";
 import t from "../../../shared/i18n/t.js";
 import { serviceName } from "../../services/model/serviceText.js";
-import { EmployeeBookingsSkeleton } from "../components/BookingsPageSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
 function AppointmentCard({
@@ -155,7 +155,7 @@ function EmployeeBookings() {
   } = useEmployeeBookings();
   const highlightedId = useHighlightedBooking(!loading);
 
-  if (loading) return <EmployeeBookingsSkeleton />;
+  if (loading) return <LogoLoader />;
 
   const today = getTodayDate();
   const todays = bookings

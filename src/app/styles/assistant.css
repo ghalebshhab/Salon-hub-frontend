@@ -389,25 +389,6 @@
   font-size: 52px;
 }
 
-.lamsa-picks-skeleton {
-  height: 260px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(
-    100deg,
-    var(--primary-soft) 40%,
-    color-mix(in srgb, var(--primary-soft) 40%, var(--card)) 50%,
-    var(--primary-soft) 60%
-  );
-  background-size: 200% 100%;
-  animation: lamsa-shimmer 1.4s linear infinite;
-}
-
-@keyframes lamsa-shimmer {
-  to {
-    background-position: -200% 0;
-  }
-}
-
 .lamsa-opportunity {
   display: grid;
   gap: var(--space-3);
@@ -478,7 +459,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lamsa-picks-skeleton,
   .lamsa-picks-list {
     animation: none;
   }

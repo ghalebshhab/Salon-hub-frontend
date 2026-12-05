@@ -1,7 +1,7 @@
 import { CalendarClock, Scissors, ShieldCheck, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import EmptyState from "../../../shared/components/EmptyState.jsx";
-import { SalonTeamSkeleton } from "../components/EmployeesPageSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import useAuth from "../../../shared/auth/useAuth.js";
 import ManagerRoleControl from "../components/ManagerRoleControl.jsx";
 import useManageSalonEmployees from "../hooks/useManageSalonEmployees.js";
@@ -96,7 +96,7 @@ function ManageSalonEmployees() {
   const { isOwner } = useAuth();
   const { employees, loading, refetch } = useManageSalonEmployees();
 
-  if (loading) return <SalonTeamSkeleton />;
+  if (loading) return <LogoLoader />;
 
   return (
     <section className="container section">

@@ -18,7 +18,7 @@ import BookingSent from "../components/wizard/BookingSent.jsx";
 import { formatMoney, toFils } from "../../payments/model/payment.js";
 import ErrorPage from "../../../shared/components/ErrorPage.jsx";
 import classifyError from "../../../shared/errors/classifyError.js";
-import BookingWizardSkeleton from "../components/wizard/BookingWizardSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import t from "../../../shared/i18n/t.js";
 
 /**
@@ -76,7 +76,7 @@ function CreateBooking() {
     });
   }, [step]);
 
-  if (flow.loading) return <BookingWizardSkeleton />;
+  if (flow.loading) return <LogoLoader />;
 
   if (!flow.salon) {
     return (

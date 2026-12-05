@@ -15,7 +15,7 @@ import {
   formatDate,
   usageRows,
 } from "../model/plan.js";
-import { PlanBodyBones } from "../components/PlanSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import t from "../../../shared/i18n/t.js";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
@@ -266,13 +266,7 @@ export default function OwnerPlan() {
         )}
       </header>
 
-      {loading && (
-        <div role="status" aria-label={t("Loading")}>
-          <div aria-hidden="true">
-            <PlanBodyBones />
-          </div>
-        </div>
-      )}
+      {loading && <LogoLoader variant="section" />}
       {!loading && (error || !subscription) && (
         <div className="empty-state">
           <h2>{t("Your plan could not be loaded")}</h2>

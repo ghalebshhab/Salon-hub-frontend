@@ -236,31 +236,6 @@
   outline-offset: 2px;
 }
 
-/* Loading. */
-.menu-item.is-skeleton {
-  min-height: 150px;
-}
-.menu-skeleton-line {
-  display: block;
-  width: 40%;
-  height: 12px;
-  border-radius: var(--radius-full);
-  background: var(--secondary);
-  animation: menu-pulse 1.2s ease-in-out infinite alternate;
-}
-.menu-skeleton-line.is-wide {
-  width: 70%;
-  height: 16px;
-}
-@keyframes menu-pulse {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 /* Empty, no match and error. */
 .menu-empty {
   display: grid;
@@ -378,8 +353,7 @@
   .menu-item.is-pickable:hover .menu-item-toggle:not(:disabled) {
     transform: none;
   }
-  .menu-bar,
-  .menu-skeleton-line {
+  .menu-bar {
     animation: none;
   }
 }

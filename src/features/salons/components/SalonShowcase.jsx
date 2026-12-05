@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Clock, ArrowRight, RotateCw } from "lucide-react";
 import SalonCoverPlaceholder from "./SalonCoverPlaceholder.jsx";
 import SalonPlanBadge from "./SalonPlanBadge.jsx";
-import SalonShowcaseSkeleton from "./SalonShowcaseSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import t from "../../../shared/i18n/t.js";
 
 const defaultImages = (salon) => salon?.Images || salon?.images || [];
@@ -23,13 +23,7 @@ function SalonShowcase({
   emptyText,
 }) {
   if (loading) {
-    return (
-      <div role="status" aria-label={t("Loading salons")}>
-        <div aria-hidden="true">
-          <SalonShowcaseSkeleton />
-        </div>
-      </div>
-    );
+    return <LogoLoader variant="section" label={t("Loading salons")} />;
   }
 
   if (error) {

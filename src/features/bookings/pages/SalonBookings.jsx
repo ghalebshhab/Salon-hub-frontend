@@ -9,14 +9,14 @@ import { getEligibleEmployees } from "../model/booking.js";
 import CashReceivedDialog from "../../payments/components/CashReceivedDialog.jsx";
 import ReceiptDialog from "../../payments/components/ReceiptDialog.jsx";
 import t from "../../../shared/i18n/t.js";
-import { SalonBookingsSkeleton } from "../components/BookingsPageSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
 function SalonBookings() {
   const manager = useSalonBookings();
   const highlightedId = useHighlightedBooking(!manager.loading);
 
-  if (manager.loading) return <SalonBookingsSkeleton />;
+  if (manager.loading) return <LogoLoader />;
 
   const replacementEmployees = manager.assignmentBooking
     ? getEligibleEmployees(manager.assignmentBooking, manager.employees)

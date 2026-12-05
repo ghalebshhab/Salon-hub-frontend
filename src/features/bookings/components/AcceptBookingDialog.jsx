@@ -5,6 +5,7 @@ import { formatDateLabel, toHourMinute } from "../model/booking.js";
 import t from "../../../shared/i18n/t.js";
 import { serviceName } from "../../services/model/serviceText.js";
 import useOverlayDialog from "../../../shared/hooks/useOverlayDialog.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 const REASON_LABELS = {
   BUSY: t("Busy at this time"),
@@ -99,13 +100,7 @@ export default function AcceptBookingDialog({
 
         <fieldset className="accept-employees" aria-busy={loading}>
           <legend className="sr-only">{t("Employee")}</legend>
-          {loading &&
-            Array.from({ length: 3 }, (_, index) => (
-              <span
-                key={index}
-                className="skeleton-block accept-employee-skeleton"
-              />
-            ))}
+          {loading && <LogoLoader variant="section" compact />}
           {!loading && error && (
             <p className="accept-warning" role="alert">
               {t("Could not load your team. Close and try again.")}

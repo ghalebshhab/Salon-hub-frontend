@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ApplyHiringSkeleton } from "../components/HiringSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import useApplyHiringPost from "../hooks/useApplyHiringPost.js";
 import t from "../../../shared/i18n/t.js";
 
@@ -13,7 +13,7 @@ function ApplyHiringPost() {
     submitting,
     handleSubmit,
   } = useApplyHiringPost();
-  if (loading) return <ApplyHiringSkeleton />;
+  if (loading) return <LogoLoader />;
   return (
     <section className="auth-page">
       <form className="auth-card wide" onSubmit={handleSubmit}>

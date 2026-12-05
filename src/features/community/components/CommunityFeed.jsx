@@ -3,7 +3,7 @@ import { mergeCommunityActions } from "../hooks/useCommunityAction.js";
 import CommunityComposer from "./CommunityComposer.jsx";
 import CommunityEmptyFeed from "./CommunityEmptyFeed.jsx";
 import CommunityFeedHeading from "./CommunityFeedHeading.jsx";
-import CommunityFeedSkeleton from "./CommunityFeedSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import CommunityPostCard from "./CommunityPostCard.jsx";
 import t from "../../../shared/i18n/t.js";
 
@@ -23,7 +23,7 @@ export default function CommunityFeed({ user, posts, comments }) {
         onPublish={posts.createPost}
       />
       {posts.loading ? (
-        <CommunityFeedSkeleton />
+        <LogoLoader variant="section" />
       ) : posts.feedError ? (
         <div className="community-feed-error" role="alert">
           <span>{t("We couldn't load the community feed.")}</span>

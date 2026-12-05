@@ -1,4 +1,4 @@
-import CareerProfileSkeleton from "../components/CareerProfileSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import useCareerProfile from "../hooks/useCareerProfile.js";
 import t from "../../../shared/i18n/t.js";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
@@ -6,7 +6,7 @@ import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 function CareerProfile() {
   const { form, profile, loading, saving, handleChange, handleSubmit } =
     useCareerProfile();
-  if (loading) return <CareerProfileSkeleton />;
+  if (loading) return <LogoLoader />;
   return (
     <section className="form-page">
       <form className="form-card" onSubmit={handleSubmit}>

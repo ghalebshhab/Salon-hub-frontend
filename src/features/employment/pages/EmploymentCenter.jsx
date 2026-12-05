@@ -1,6 +1,6 @@
 import { BriefcaseBusiness, LogOut, Undo2, XCircle } from "lucide-react";
 import EmptyState from "../../../shared/components/EmptyState.jsx";
-import { EmploymentCenterSkeleton } from "../components/EmploymentSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import EmploymentRequestCard from "../components/EmploymentRequestCard.jsx";
 import LeaveRequestCard from "../components/LeaveRequestCard.jsx";
 import useEmploymentCenter from "../hooks/useEmploymentCenter.js";
@@ -9,7 +9,7 @@ import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
 export default function EmploymentCenter() {
   const employment = useEmploymentCenter();
-  if (employment.loading) return <EmploymentCenterSkeleton />;
+  if (employment.loading) return <LogoLoader />;
 
   return (
     <section className="container section employment-page">

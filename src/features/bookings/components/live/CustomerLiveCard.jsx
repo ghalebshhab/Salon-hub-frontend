@@ -15,6 +15,7 @@ import { googleMapsDirectionsLink } from "../../../salons/model/jordanMapLocatio
 import ServiceProgress from "./ServiceProgress.jsx";
 import useI18n from "../../../../shared/i18n/useI18n.js";
 import i18nT from "../../../../shared/i18n/t.js";
+import LogoLoader from "../../../../shared/components/LogoLoader.jsx";
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -240,8 +241,8 @@ export default function CustomerLiveCard({ booking }) {
 
   if (!tracking) {
     return (
-      <div className="live-card is-loading" aria-busy="true">
-        <span className="skeleton-block" />
+      <div className="live-card is-loading">
+        <LogoLoader variant="section" compact />
       </div>
     );
   }

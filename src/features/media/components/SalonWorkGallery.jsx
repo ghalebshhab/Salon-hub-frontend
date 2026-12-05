@@ -12,19 +12,7 @@ import {
   gallerySummary,
 } from "../model/workGallery.js";
 import t from "../../../shared/i18n/t.js";
-
-function GallerySkeleton() {
-  return (
-    <div className="wk-grid" aria-hidden="true">
-      {Array.from({ length: 6 }, (_, item) => (
-        <span
-          key={item}
-          className={`wk-tile is-skeleton${item === 0 ? " is-large" : ""}`}
-        />
-      ))}
-    </div>
-  );
-}
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 /**
  * The salon's work as a photo mosaic. Tiles open a full view where guests
@@ -65,7 +53,7 @@ export default function SalonWorkGallery({ salonId, booking = null }) {
     return (
       <div className="wk">
         {publisher}
-        <GallerySkeleton />
+        <LogoLoader variant="section" />
       </div>
     );
   }

@@ -19,7 +19,7 @@ import SalonCoverPlaceholder from "../components/SalonCoverPlaceholder.jsx";
 import { useState } from "react";
 import ConfirmDialog from "../../../shared/components/ConfirmDialog.jsx";
 import EmptyState from "../../../shared/components/EmptyState.jsx";
-import { MySalonSkeleton } from "../components/OwnerSalonSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import useMySalon from "../hooks/useMySalon.js";
 import SalonStatusBadge from "../components/SalonStatusBadge.jsx";
 import SalonCoverEditor from "../components/SalonCoverEditor.jsx";
@@ -40,7 +40,7 @@ function MySalon() {
     handleResubmitSalon,
     handleDeleteSalon,
   } = useMySalon();
-  if (loading) return <MySalonSkeleton />;
+  if (loading) return <LogoLoader />;
   if (error || !salon)
     return (
       <section className="container section">

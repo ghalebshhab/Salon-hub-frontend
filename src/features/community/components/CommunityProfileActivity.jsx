@@ -1,7 +1,7 @@
 import { Images, MessageSquareText, RotateCw } from "lucide-react";
 import { mergeCommunityActions } from "../hooks/useCommunityAction.js";
 import CommunityPostCard from "./CommunityPostCard.jsx";
-import CommunityProfilePostSkeleton from "./CommunityProfilePostSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import t from "../../../shared/i18n/t.js";
 
 export default function CommunityProfileActivity({
@@ -39,7 +39,7 @@ export default function CommunityProfileActivity({
       </header>
 
       {postsLoading && !posts.length ? (
-        <CommunityProfilePostSkeleton />
+        <LogoLoader variant="section" />
       ) : postsError && !posts.length ? (
         <div className="community-profile-post-state is-error" role="alert">
           <p>{postsError}</p>

@@ -616,35 +616,6 @@
   color: var(--muted);
 }
 
-/* -------------------------------------------------------------- skeleton */
-.mb-card.is-skeleton:hover {
-  box-shadow: var(--elevation-1);
-}
-
-.mb-card.is-skeleton .mb-date {
-  height: 88px;
-}
-
-.mb-skel-title,
-.mb-skel-line {
-  display: block;
-  height: 14px;
-  border-radius: var(--radius-sm);
-}
-
-.mb-skel-title {
-  width: 45%;
-  height: 22px;
-}
-
-.mb-skel-line {
-  width: 80%;
-}
-
-.mb-skel-line.is-short {
-  width: 55%;
-}
-
 /* ---------------------------------------------------------------- mobile */
 @media (max-width: 640px) {
   .mb-hero .btn {

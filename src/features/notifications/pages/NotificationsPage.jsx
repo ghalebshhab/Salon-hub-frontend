@@ -7,7 +7,7 @@ import {
   getNotificationTitle,
 } from "../model/notification.js";
 import t from "../../../shared/i18n/t.js";
-import { NotificationRowsBones } from "../components/NotificationsSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import { notificationMessage } from "../model/notificationText.js";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
@@ -74,11 +74,10 @@ export default function NotificationsPage() {
         </p>
       )}
       {loading && notifications.length === 0 ? (
-        <div role="status" aria-label={t("Loading your notifications…")}>
-          <div aria-hidden="true">
-            <NotificationRowsBones />
-          </div>
-        </div>
+        <LogoLoader
+          variant="section"
+          label={t("Loading your notifications…")}
+        />
       ) : notifications.length === 0 ? (
         <div className="notifications-page-empty">
           <Bell size={27} />

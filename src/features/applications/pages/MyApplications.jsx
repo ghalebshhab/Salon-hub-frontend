@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import EmptyState from "../../../shared/components/EmptyState.jsx";
-import MyApplicationsSkeleton from "../components/MyApplicationsSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import useMyApplications from "../hooks/useMyApplications.js";
 import {
   countApplications,
@@ -136,7 +136,7 @@ function MyApplications() {
   const { applications, loading, error, filter, setFilter } =
     useMyApplications();
 
-  if (loading) return <MyApplicationsSkeleton />;
+  if (loading) return <LogoLoader />;
 
   const visibleApplications = filterApplications(applications, filter);
 

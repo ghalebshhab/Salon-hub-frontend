@@ -9,6 +9,7 @@ import {
 import useEmployeeTimeOff from "../hooks/useEmployeeTimeOff.js";
 import { formatDateLabel, getTodayDate } from "../../bookings/model/booking.js";
 import t from "../../../shared/i18n/t.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 const emptyForm = () => ({
   startDate: getTodayDate(),
@@ -119,7 +120,7 @@ export default function EmployeeTimeOffPanel({ employeeId, employeeName }) {
       </form>
 
       {loading ? (
-        <span className="skeleton-block time-off-skeleton" />
+        <LogoLoader variant="section" compact />
       ) : items.length === 0 ? (
         <p className="time-off-empty">{t("No upcoming time off.")}</p>
       ) : (

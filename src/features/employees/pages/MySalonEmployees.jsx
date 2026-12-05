@@ -1,12 +1,12 @@
 import useMySalonEmployees from "../hooks/useMySalonEmployees.js";
 import t from "../../../shared/i18n/t.js";
-import { ApplicationsReviewSkeleton } from "../components/EmployeesPageSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
 function MySalonEmployees() {
   const { applications, loading, handleProcessApplication } =
     useMySalonEmployees();
-  if (loading) return <ApplicationsReviewSkeleton />;
+  if (loading) return <LogoLoader />;
   return (
     <section className="container section">
       <div className="profile-header">

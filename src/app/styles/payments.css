@@ -399,13 +399,6 @@
   font-style: italic;
   color: var(--muted);
 }
-.receipt-skeleton {
-  height: 22px;
-  border-radius: 6px;
-}
-.receipt-skeleton.short {
-  width: 60%;
-}
 
 @media print {
   body * {
@@ -559,10 +552,6 @@
   font-size: var(--text-xs);
   opacity: 0.78;
 }
-.pay-kpi-skeleton {
-  height: 128px;
-  border-radius: var(--radius-lg);
-}
 
 .pay-layout {
   display: grid;
@@ -605,14 +594,6 @@
 .pay-panel-icon.is-warning {
   color: var(--pay-warn);
   background: var(--pay-warn-soft);
-}
-.pay-panel-skeleton {
-  display: grid;
-  gap: 10px;
-}
-.pay-panel-skeleton .skeleton-block {
-  height: 56px;
-  border-radius: var(--radius-md);
 }
 .pay-empty {
   padding: 22px;

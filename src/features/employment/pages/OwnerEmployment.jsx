@@ -10,10 +10,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import EmptyState from "../../../shared/components/EmptyState.jsx";
-import {
-  CandidateCardsBones,
-  OwnerEmploymentSkeleton,
-} from "../components/EmploymentSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import EmploymentRequestCard from "../components/EmploymentRequestCard.jsx";
 import LeaveRequestCard from "../components/LeaveRequestCard.jsx";
 import useOwnerEmployment from "../hooks/useOwnerEmployment.js";
@@ -22,7 +19,7 @@ import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
 export default function OwnerEmployment() {
   const employment = useOwnerEmployment();
-  if (employment.loading) return <OwnerEmploymentSkeleton />;
+  if (employment.loading) return <LogoLoader />;
 
   const joinRequests = employment.requests.filter(
     (request) => request.requestType === "User_Request",
@@ -114,7 +111,7 @@ export default function OwnerEmployment() {
           )}
         </p>
         {employment.candidatesLoading ? (
-          <CandidateCardsBones />
+          <LogoLoader variant="section" />
         ) : employment.candidates.length === 0 ? (
           <EmptyState
             title={t("No matching career profiles")}

@@ -17,6 +17,7 @@ import useMySubscription from "../../subscriptions/hooks/useMySubscription.js";
 import usePaymentSettings from "../hooks/usePaymentSettings.js";
 import { formatRate } from "../model/payment.js";
 import t from "../../../shared/i18n/t.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 const toForm = (settings) => ({
   cashEnabled: settings.cashEnabled,
@@ -123,11 +124,7 @@ export default function PaymentSettingsPanel({ salonId }) {
       </header>
 
       {loading || !form ? (
-        <div className="pay-panel-skeleton" aria-busy="true">
-          <span className="skeleton-block" />
-          <span className="skeleton-block" />
-          <span className="skeleton-block" />
-        </div>
+        <LogoLoader variant="section" compact />
       ) : (
         <form className="pay-settings-form" onSubmit={submit}>
           <fieldset className="pay-toggles">

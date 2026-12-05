@@ -4,13 +4,13 @@ import Button from "../../../shared/components/Button.jsx";
 import { Edit, Trash2, Plus } from "lucide-react";
 import t from "../../../shared/i18n/t.js";
 import { serviceDescription, serviceName } from "../model/serviceText.js";
-import { SalonServicesSkeleton } from "../components/ServicesPageSkeletons.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import { PAGE_HEADS } from "../../../shared/copy/pageHeads.js";
 
 function MySalonServices() {
   const { services, loading, handleDelete } = useMySalonServices();
 
-  if (loading) return <SalonServicesSkeleton />;
+  if (loading) return <LogoLoader />;
 
   return (
     <section className="container section">

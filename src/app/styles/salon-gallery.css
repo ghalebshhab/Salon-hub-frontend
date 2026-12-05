@@ -180,20 +180,6 @@
   min-height: 44px;
 }
 
-/* Loading. */
-.wk-tile.is-skeleton {
-  cursor: default;
-  animation: wk-pulse 1.2s ease-in-out infinite alternate;
-}
-@keyframes wk-pulse {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 /* Empty and error. */
 .wk-empty {
   display: grid;
@@ -462,8 +448,7 @@
   .wk-tile:focus-visible video {
     transform: none;
   }
-  .wk-lightbox[open],
-  .wk-tile.is-skeleton {
+  .wk-lightbox[open] {
     animation: none;
   }
 }

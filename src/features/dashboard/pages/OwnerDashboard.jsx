@@ -8,7 +8,7 @@ import DashboardDrawers from "../components/DashboardDrawers.jsx";
 import DashboardHeader from "../components/DashboardHeader.jsx";
 import DashboardStats from "../components/DashboardStats.jsx";
 import PerformancePanels from "../components/PerformancePanels.jsx";
-import OwnerDashboardSkeleton from "../components/OwnerDashboardSkeleton.jsx";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 import OwnerInsights from "../components/OwnerInsights.jsx";
 import ExportBookingsButton from "../components/ExportBookingsButton.jsx";
 import TeamPerformance from "../components/TeamPerformance.jsx";
@@ -65,7 +65,7 @@ export default function OwnerDashboard() {
     user,
   );
 
-  if (!error && (loading || !data)) return <OwnerDashboardSkeleton />;
+  if (!error && (loading || !data)) return <LogoLoader />;
   if (error || !data) {
     const noSalon = error?.response?.status === 404;
     return (

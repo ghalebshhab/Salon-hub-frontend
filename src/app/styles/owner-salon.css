@@ -826,8 +826,7 @@
   background: var(--secondary);
 }
 .salon-closures .time-off-list,
-.salon-closures .time-off-empty,
-.salon-closures .time-off-skeleton {
+.salon-closures .time-off-empty {
   margin-top: 0;
 }
 .salon-closures-warning {

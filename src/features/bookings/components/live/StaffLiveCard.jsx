@@ -28,6 +28,7 @@ import { showSuccessToast } from "../../../../shared/notifications/toast.jsx";
 import LiveTimeline from "./LiveTimeline.jsx";
 import ServiceProgress from "./ServiceProgress.jsx";
 import t from "../../../../shared/i18n/t.js";
+import LogoLoader from "../../../../shared/components/LogoLoader.jsx";
 
 function secondsAgo(from, now) {
   if (!from || !now) return null;
@@ -125,8 +126,8 @@ export default function StaffLiveCard({ booking, onStatusChange }) {
 
   if (!tracking) {
     return (
-      <div className="live-card is-loading" aria-busy="true">
-        <span className="skeleton-block" />
+      <div className="live-card is-loading">
+        <LogoLoader variant="section" compact />
       </div>
     );
   }

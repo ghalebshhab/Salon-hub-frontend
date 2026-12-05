@@ -395,15 +395,10 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.bk-slots,
-.bk-slot-skeleton {
+.bk-slots {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
   gap: var(--space-2);
-}
-.bk-slot-skeleton span {
-  height: 52px;
-  border-radius: var(--radius-md);
 }
 .bk-slot {
   display: grid;
@@ -773,11 +768,6 @@
 .live-card.is-loading {
   min-height: 140px;
 }
-.live-card.is-loading .skeleton-block {
-  height: 100%;
-  min-height: 108px;
-  border-radius: var(--radius-md);
-}
 .live-card-head {
   display: flex;
   flex-wrap: wrap;
@@ -1018,10 +1008,6 @@
   border: 0;
   text-align: left;
 }
-.accept-employee-skeleton {
-  height: 60px;
-  border-radius: var(--radius-md);
-}
 .accept-employee {
   display: flex;
   align-items: center;
@@ -1173,12 +1159,6 @@
 }
 .time-off-empty {
   margin: var(--space-4) 0 0;
-}
-.time-off-skeleton {
-  display: block;
-  height: 52px;
-  margin-top: var(--space-4);
-  border-radius: var(--radius-md);
 }
 
 /* ---------- Responsive ---------- */

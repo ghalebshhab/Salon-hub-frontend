@@ -8,6 +8,7 @@ import {
   toHourMinute,
 } from "../../model/booking.js";
 import t from "../../../../shared/i18n/t.js";
+import LogoLoader from "../../../../shared/components/LogoLoader.jsx";
 
 function NoTimes({
   availability,
@@ -151,11 +152,7 @@ export default function TimeStep({
       </p>
 
       {loading ? (
-        <div className="bk-slot-skeleton" aria-label={t("Loading free times")}>
-          {Array.from({ length: 8 }, (_, index) => (
-            <span key={index} className="skeleton-block" />
-          ))}
-        </div>
+        <LogoLoader variant="section" compact label={t("Loading free times")} />
       ) : slots.length === 0 ? (
         <NoTimes
           availability={availability}

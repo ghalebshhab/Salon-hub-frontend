@@ -1,0 +1,141 @@
+/*
+ * Direction A ("Editorial Salon") for the customer "My bookings" page.
+ * Each booking reads like a ticket: a date stub, a dashed tear line, then
+ * the details. Uses the --ea-* tokens from editorial-a.css; layout and
+ * behavior stay in my-bookings.css. Remove this file and its import to go back.
+ */
+
+/* ---------- Header ---------- */
+.mb-page .mb-hero h1 {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+.mb-page .mb-hero h1::after {
+  display: block;
+  width: 130px;
+  height: 12px;
+  margin-top: 12px;
+  background:
+    linear-gradient(var(--ea-champagne), var(--ea-champagne)) top left / 100%
+      2px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--ea-champagne) 0 1.5px,
+        transparent 1.5px 8px
+      )
+      left 0 top 2px / 100% 10px no-repeat;
+  content: "";
+  mask-image: linear-gradient(90deg, #000 62%, transparent);
+}
+
+/* ---------- Tabs ---------- */
+.mb-page .mb-tabs {
+  border-color: color-mix(in srgb, var(--ea-champagne) 45%, var(--border));
+}
+
+/* ---------- Ticket card ---------- */
+.mb-page .mb-card {
+  border-radius: 22px;
+  transition:
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+.mb-page .mb-card:hover {
+  border-color: color-mix(in srgb, var(--ea-champagne) 60%, var(--border));
+  box-shadow: var(--ea-lift);
+  transform: translateY(-2px);
+}
+
+.mb-page .mb-card.is-highlighted {
+  border-color: var(--primary);
+}
+
+/* The tear line between the date stub and the details. */
+.mb-page .mb-card-main {
+  padding-inline-start: var(--space-5);
+  border-inline-start: 1.5px dashed
+    color-mix(in srgb, var(--ea-champagne) 65%, var(--border));
+}
+
+.mb-page .mb-date {
+  border-radius: 16px;
+  background: var(--ea-blush);
+  color: var(--ea-ink);
+}
+
+.mb-page .mb-date.is-live {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.mb-page .mb-card-title h2 {
+  font-weight: var(--weight-medium);
+}
+
+.mb-page .mb-card-title h2 a {
+  color: var(--ea-ink);
+}
+
+.mb-page .mb-card-title h2 a:hover {
+  color: var(--primary);
+}
+
+.mb-page .mb-meta svg {
+  color: var(--primary);
+}
+
+/* Status pills get a thin edge in their own color. */
+.mb-page .mb-status {
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.mb-page .mb-services {
+  border-radius: 14px;
+}
+
+.mb-page .mb-total {
+  border-radius: 0 0 14px 14px;
+  background: color-mix(in srgb, var(--ea-blush) 45%, var(--card));
+}
+
+.mb-page .mb-total strong {
+  color: var(--ea-ink);
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+}
+
+.mb-page .mb-empty {
+  border-color: color-mix(in srgb, var(--ea-champagne) 60%, var(--border));
+  border-radius: 22px;
+}
+
+.mb-page .mb-empty-icon {
+  background: var(--ea-blush);
+  color: var(--ea-ink);
+}
+
+/* ---------- Arabic ---------- */
+:root[lang|="ar"] .mb-page :is(.mb-hero h1, .mb-card-title h2, .mb-empty h2) {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+:root[dir="rtl"] .mb-page .mb-hero h1::after {
+  mask-image: linear-gradient(270deg, #000 62%, transparent);
+}
+
+@media (max-width: 640px) {
+  .mb-page .mb-card-main {
+    padding-inline-start: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-page .mb-card:hover {
+    transform: none;
+  }
+}

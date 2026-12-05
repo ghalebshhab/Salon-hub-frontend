@@ -1,0 +1,77 @@
+/*
+ * Direction A ("Editorial Salon") for the parts every page shares:
+ * the top bar, the side menu and the standard form fields.
+ * (Button corners and the secondary button edge are set in buttons.css.)
+ * Uses the --ea-* tokens from editorial-a.css. Remove this file and its
+ * import to go back.
+ */
+
+/* ---------- Top bar ---------- */
+.creative-navbar {
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--ea-champagne) 35%,
+    var(--border)
+  );
+  background: color-mix(in srgb, var(--ea-cream) 90%, transparent);
+}
+
+.header-page-title {
+  border-left-color: color-mix(in srgb, var(--ea-champagne) 50%, var(--border));
+}
+
+.header-page-title strong {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+.header-icon-button:hover,
+.header-avatar-button:hover {
+  background: color-mix(in srgb, var(--ea-blush) 70%, transparent);
+}
+
+/* ---------- Side menu ---------- */
+.app-sidebar {
+  border-color: color-mix(in srgb, var(--ea-champagne) 35%, var(--border));
+  background: color-mix(in srgb, var(--ea-cream) 65%, var(--card));
+}
+
+.sidebar-link:hover,
+.sidebar-collapse-button:hover {
+  color: var(--ea-ink);
+  background: color-mix(in srgb, var(--ea-blush) 70%, transparent);
+}
+
+.sidebar-link.active {
+  color: var(--ea-ink);
+  background: color-mix(in srgb, var(--ea-blush) 90%, var(--card));
+}
+
+.sidebar-link.active svg {
+  color: var(--primary);
+}
+
+.sidebar-link.active::before {
+  background: var(--ea-champagne);
+}
+
+/* ---------- Standard form fields ---------- */
+.form-group :is(input, textarea, select) {
+  border-color: color-mix(in srgb, var(--ea-champagne) 35%, var(--border));
+  border-radius: 14px;
+  transition:
+    border-color var(--duration-base, 0.2s) ease,
+    box-shadow var(--duration-base, 0.2s) ease;
+}
+
+.form-group :is(input, textarea, select):focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--ea-champagne) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-group :is(input, textarea, select) {
+    transition: none;
+  }
+}

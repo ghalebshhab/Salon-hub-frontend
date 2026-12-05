@@ -1,0 +1,278 @@
+/*
+ * Direction A ("Editorial Salon") for the public salon page (/salons/:id).
+ * It uses the --ea-* tokens from editorial-a.css and only changes the look:
+ * the page structure stays in salon-page.css and the section files.
+ * Remove this file and its import to go back.
+ */
+
+/* ---------- Page ---------- */
+.sp {
+  background:
+    radial-gradient(
+      circle at 92% 0%,
+      color-mix(in srgb, var(--ea-blush) 70%, transparent),
+      transparent 34rem
+    ),
+    var(--ea-cream);
+}
+
+/* ---------- Cover ---------- */
+.sp .sh-cover {
+  border-radius: 28px;
+  box-shadow: var(--ea-lift);
+}
+
+/* A thin champagne frame inside the cover, like a printed photo. */
+.sp .sh-cover::before {
+  position: absolute;
+  inset: 12px;
+  z-index: 0;
+  border: 1px solid color-mix(in srgb, var(--ea-champagne) 55%, transparent);
+  border-radius: 20px;
+  content: "";
+  pointer-events: none;
+}
+
+.sp .sh-cover-content {
+  position: relative;
+  z-index: 1;
+}
+
+.sp .sh-cover-content h1 {
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.02em;
+}
+
+/* The same comb line as the home hero, under the salon name. */
+.sp .sh-cover-content h1::after {
+  display: block;
+  width: 150px;
+  height: 12px;
+  margin-top: 16px;
+  background:
+    linear-gradient(var(--ea-champagne), var(--ea-champagne)) top left / 100%
+      2px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--ea-champagne) 0 1.5px,
+        transparent 1.5px 8px
+      )
+      left 0 top 2px / 100% 10px no-repeat;
+  content: "";
+  mask-image: linear-gradient(90deg, #000 62%, transparent);
+}
+
+/* ---------- The salon's own line ---------- */
+.sp .sh-note-mark {
+  color: var(--ea-champagne);
+}
+
+.sp .sh-note::before {
+  background: linear-gradient(
+    to bottom,
+    var(--ea-champagne),
+    color-mix(in srgb, var(--ea-champagne) 10%, transparent)
+  );
+}
+
+.sp .sh-note-text p {
+  color: var(--ea-ink);
+}
+
+.sp .sh-icon-button {
+  background: var(--card);
+}
+
+/* ---------- Section tabs ---------- */
+.sp .sn {
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--ea-champagne) 35%,
+    var(--border)
+  );
+  background: color-mix(in srgb, var(--ea-cream) 97%, transparent);
+}
+
+.sp .sn a.is-active {
+  color: var(--ea-ink);
+}
+
+/* ---------- Sections ---------- */
+.sp-main {
+  counter-reset: sp-section;
+}
+
+.sp-section {
+  counter-increment: sp-section;
+}
+
+.sp .sp-section + .sp-section {
+  border-top-color: color-mix(in srgb, var(--ea-champagne) 35%, var(--border));
+}
+
+/* "01 / The menu", the same index style as the home page sections. */
+.sp .sp-eyebrow {
+  color: var(--primary);
+}
+
+.sp .sp-eyebrow::before {
+  content: counter(sp-section, decimal-leading-zero) " / ";
+}
+
+.sp .sp-heading h2 {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+/* ---------- Cards in the sections ---------- */
+.sp :is(.menu-item, .team-card, .rv-card) {
+  border-radius: 18px;
+}
+
+.sp :is(.rv-overview, .team-filters, .ab-hours, .ab-host) {
+  border-radius: 22px;
+}
+
+.sp .menu-item.is-pickable:hover,
+.sp .team-card:hover {
+  border-color: color-mix(in srgb, var(--ea-champagne) 65%, var(--border));
+  box-shadow: var(--ea-lift);
+}
+
+.sp .menu-item-price {
+  color: var(--ea-ink);
+  font-family: var(--font-display);
+}
+
+.sp .team-card-avatar {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 3.5px var(--ea-champagne);
+}
+
+.sp .wk-tile {
+  border-radius: 16px;
+}
+
+/* ---------- Side booking card ---------- */
+.sp .sb {
+  border-radius: 24px;
+  box-shadow: var(--ea-lift);
+}
+
+/* ---------- Bottom booking bar (narrow screens) ---------- */
+.sp-hero-end {
+  display: block;
+  height: 0;
+}
+
+.sp-dock {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .sp-dock {
+    position: sticky;
+    bottom: 12px;
+    z-index: var(--z-sticky, 30);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 10px 10px 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--card) 96%, transparent);
+    box-shadow: var(--ea-lift);
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+    pointer-events: none;
+  }
+
+  .sp-dock.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  /* The services menu shows its own booking bar while services are picked. */
+  .sp:has(.menu-bar) .sp-dock {
+    display: none;
+  }
+}
+
+.sp-dock-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.sp-dock-copy strong {
+  overflow: hidden;
+  color: var(--ea-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md, 1rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-dock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.sp-dock-book.btn {
+  flex: none;
+  min-height: 46px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+/* ---------- Arabic ---------- */
+:root[lang|="ar"] .sp .sh-cover-content h1,
+:root[lang|="ar"] .sp .sp-heading h2 {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+:root[lang|="ar"] .sp .sh-note-text p {
+  font-style: normal;
+  line-height: 1.7;
+}
+
+:root[dir="rtl"] .sp .sh-cover-content h1::after {
+  mask-image: linear-gradient(270deg, #000 62%, transparent);
+}
+
+:root[dir="rtl"] .sp-dock {
+  padding: 10px 18px 10px 10px;
+}
+
+@media (max-width: 640px) {
+  .sp .sh-cover {
+    border-radius: 22px;
+  }
+
+  .sp .sh-cover::before {
+    inset: 8px;
+    border-radius: 16px;
+  }
+
+  .sp-dock-book.btn {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-dock {
+    transition: none;
+  }
+}

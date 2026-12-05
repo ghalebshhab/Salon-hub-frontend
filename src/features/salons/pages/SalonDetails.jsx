@@ -1,5 +1,5 @@
 import { CalendarDays, Flag, PencilLine, UserPlus } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import useSalonDetails from "../hooks/useSalonDetails.js";
 import SalonClosureNotice from "../components/SalonClosureNotice.jsx";
@@ -14,6 +14,7 @@ import SalonAbout from "../components/about/SalonAbout.jsx";
 import SalonHero from "../components/hero/SalonHero.jsx";
 import SalonSectionNav from "../components/SalonSectionNav.jsx";
 import SalonBookingCard from "../components/SalonBookingCard.jsx";
+import SalonBookingDock from "../components/SalonBookingDock.jsx";
 import useCenteredSticky from "../hooks/useCenteredSticky.js";
 import SalonWorkGallery from "../../media/components/SalonWorkGallery.jsx";
 import useSalonFollow from "../../community/hooks/useSalonFollow.js";
@@ -50,6 +51,7 @@ function SalonDetails() {
   const rating = useSalonRating(routeSalonId);
   const now = useNow();
   const asideRef = useCenteredSticky();
+  const heroEndRef = useRef(null);
   const visibleSalonId = salon?.salonId ?? salon?.id;
   const salonFollow = useSalonFollow(
     visibleSalonId,
@@ -152,6 +154,7 @@ function SalonDetails() {
         >
           <SalonClosureNotice salonId={salonId} />
         </SalonHero>
+        <span ref={heroEndRef} className="sp-hero-end" aria-hidden="true" />
 
         <SalonSectionNav />
 
@@ -221,6 +224,13 @@ function SalonDetails() {
             />
           </aside>
         </div>
+
+        <SalonBookingDock
+          salon={salon}
+          status={status}
+          primary={primary}
+          heroEndRef={heroEndRef}
+        />
       </div>
 
       {mapOpen && mapPoint && (

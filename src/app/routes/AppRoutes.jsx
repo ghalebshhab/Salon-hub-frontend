@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import lazyPage from "../../shared/loading/lazyPage.js";
 import { Route, Routes } from "react-router-dom";
 import AppLayout from "../layout/AppLayout.jsx";
 import ProtectedRoute from "../layout/ProtectedRoute.jsx";
@@ -9,111 +9,117 @@ import NotFound from "./NotFound.jsx";
 // Design labs are for development only; they are not part of the live app.
 const SHOW_DEV_PAGES = import.meta.env.DEV;
 
-const Home = lazy(() => import("../../features/home/pages/Home.jsx"));
-const AssistantPage = lazy(
+const Home = lazyPage(() => import("../../features/home/pages/Home.jsx"));
+const AssistantPage = lazyPage(
   () => import("../../features/assistant/pages/AssistantPage.jsx"),
 );
-const Prototype = lazy(() => import("../../features/prototype/Prototype.jsx"));
-const SalonDetails = lazy(
+const Prototype = lazyPage(
+  () => import("../../features/prototype/Prototype.jsx"),
+);
+const SalonDetails = lazyPage(
   () => import("../../features/salons/pages/SalonDetails.jsx"),
 );
-const HiringPosts = lazy(
+const HiringPosts = lazyPage(
   () => import("../../features/hiring/pages/HiringPosts.jsx"),
 );
-const Login = lazy(() => import("../../features/auth/pages/Login.jsx"));
-const Register = lazy(() => import("../../features/auth/pages/Register.jsx"));
-const EmailVerification = lazy(
+const Login = lazyPage(() => import("../../features/auth/pages/Login.jsx"));
+const Register = lazyPage(
+  () => import("../../features/auth/pages/Register.jsx"),
+);
+const EmailVerification = lazyPage(
   () => import("../../features/auth/pages/EmailVerification.jsx"),
 );
-const ForgotPassword = lazy(
+const ForgotPassword = lazyPage(
   () => import("../../features/auth/pages/ForgotPassword.jsx"),
 );
-const VerifyResetCode = lazy(
+const VerifyResetCode = lazyPage(
   () => import("../../features/auth/pages/VerifyResetCode.jsx"),
 );
-const ResetPassword = lazy(
+const ResetPassword = lazyPage(
   () => import("../../features/auth/pages/ResetPassword.jsx"),
 );
-const AccountSecurity = lazy(
+const AccountSecurity = lazyPage(
   () => import("../../features/auth/pages/AccountSecurity.jsx"),
 );
-const AuthBackgroundLab = lazy(
+const AuthBackgroundLab = lazyPage(
   () => import("../../features/auth/pages/AuthBackgroundLab.jsx"),
 );
-const ApplyHiringPost = lazy(
+const ApplyHiringPost = lazyPage(
   () => import("../../features/hiring/pages/ApplyHiringPost.jsx"),
 );
-const OwnerDashboard = lazy(
+const OwnerDashboard = lazyPage(
   () => import("../../features/dashboard/pages/OwnerDashboard.jsx"),
 );
-const CreateSalon = lazy(
+const CreateSalon = lazyPage(
   () => import("../../features/salons/pages/CreateSalon.jsx"),
 );
-const MySalon = lazy(() => import("../../features/salons/pages/MySalon.jsx"));
-const EditSalon = lazy(
+const MySalon = lazyPage(
+  () => import("../../features/salons/pages/MySalon.jsx"),
+);
+const EditSalon = lazyPage(
   () => import("../../features/salons/pages/EditSalon.jsx"),
 );
-const CreateHiringPost = lazy(
+const CreateHiringPost = lazyPage(
   () => import("../../features/hiring/pages/CreateHiringPost.jsx"),
 );
-const HiringApplications = lazy(
+const HiringApplications = lazyPage(
   () => import("../../features/employees/pages/MySalonEmployees.jsx"),
 );
-const CareerProfile = lazy(
+const CareerProfile = lazyPage(
   () => import("../../features/profile/pages/CareerProfile.jsx"),
 );
-const MyApplications = lazy(
+const MyApplications = lazyPage(
   () => import("../../features/applications/pages/MyApplications.jsx"),
 );
-const ManageSalonEmployees = lazy(
+const ManageSalonEmployees = lazyPage(
   () => import("../../features/employees/pages/ManageSalonEmployees.jsx"),
 );
-const ManageEmployeeSetup = lazy(
+const ManageEmployeeSetup = lazyPage(
   () => import("../../features/employees/pages/ManageEmployeeSetup.jsx"),
 );
-const MySalonServices = lazy(
+const MySalonServices = lazyPage(
   () => import("../../features/services/pages/MySalonServices.jsx"),
 );
-const AddSalonService = lazy(
+const AddSalonService = lazyPage(
   () => import("../../features/services/pages/AddSalonService.jsx"),
 );
-const EditSalonService = lazy(
+const EditSalonService = lazyPage(
   () => import("../../features/services/pages/EditSalonService.jsx"),
 );
-const SalonBookings = lazy(
+const SalonBookings = lazyPage(
   () => import("../../features/bookings/pages/SalonBookings.jsx"),
 );
-const OwnerPayments = lazy(
+const OwnerPayments = lazyPage(
   () => import("../../features/payments/pages/OwnerPayments.jsx"),
 );
-const OwnerPlan = lazy(
+const OwnerPlan = lazyPage(
   () => import("../../features/subscriptions/pages/OwnerPlan.jsx"),
 );
-const EmployeeBookings = lazy(
+const EmployeeBookings = lazyPage(
   () => import("../../features/bookings/pages/EmployeeBookings.jsx"),
 );
-const CreateBooking = lazy(
+const CreateBooking = lazyPage(
   () => import("../../features/bookings/pages/CreateBooking.jsx"),
 );
-const Settings = lazy(
+const Settings = lazyPage(
   () => import("../../features/settings/pages/Settings.jsx"),
 );
-const MyBookings = lazy(
+const MyBookings = lazyPage(
   () => import("../../features/bookings/pages/MyBookings.jsx"),
 );
-const NotificationsPage = lazy(
+const NotificationsPage = lazyPage(
   () => import("../../features/notifications/pages/NotificationsPage.jsx"),
 );
-const Community = lazy(
+const Community = lazyPage(
   () => import("../../features/community/pages/Community.jsx"),
 );
-const CommunityProfile = lazy(
+const CommunityProfile = lazyPage(
   () => import("../../features/community/pages/CommunityProfile.jsx"),
 );
-const EmploymentCenter = lazy(
+const EmploymentCenter = lazyPage(
   () => import("../../features/employment/pages/EmploymentCenter.jsx"),
 );
-const OwnerEmployment = lazy(
+const OwnerEmployment = lazyPage(
   () => import("../../features/employment/pages/OwnerEmployment.jsx"),
 );
 

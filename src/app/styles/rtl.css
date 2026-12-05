@@ -5,9 +5,11 @@
  */
 :root[lang|="ar"] {
   --font-body:
-    "Segoe UI", "Geeza Pro", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+    "IBM Plex Sans Arabic", "Inter Variable", "Segoe UI", "Geeza Pro",
+    "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
   --font-display:
-    "Segoe UI", "Geeza Pro", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+    "Amiri", "Fraunces Variable", "IBM Plex Sans Arabic", "Segoe UI",
+    "Noto Sans Arabic", Georgia, serif;
 }
 /* Arabic letters need more line height and no extra letter spacing. */
 :root[lang|="ar"] body {

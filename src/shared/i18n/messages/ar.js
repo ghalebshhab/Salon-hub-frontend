@@ -2891,6 +2891,22 @@ const AR = {
   "Keep at least one payment method on": "خلّي طريقة دفع وحدة على الأقل شغّالة",
   "This salon does not accept this payment method":
     "هالصالون ما بقبل طريقة الدفع هاي",
+  // Home page, design direction A (Editorial Salon).
+  "Beauty in Jordan, booked well": "الجمال بالأردن، بحجز مرتّب",
+  "Your next": "زيارتك الجاية",
+  "salon visit,": "للصالون،",
+  "booked in a minute.": "بتنحجز بدقيقة.",
+  "Trusted salons. Clear booking. Made for Jordan.":
+    "صالونات موثوقة. حجز واضح. معمول للأردن.",
+  "Salon name or area": "اسم الصالون أو المنطقة",
+  of: "من",
+  "approved salons": "صالونات موافق عليها",
+  "results for": "نتيجة عن",
+  "No salon matches this search": "ما في صالون بطابق هالبحث",
+  "Try another salon name or area, or clear the search.":
+    "جرّب اسم صالون أو منطقة ثانية، أو امسح البحث.",
+  "We could not load the salons": "ما قدرنا نحمّل الصالونات",
+  "View & book": "شوف واحجز",
 };
 
 export default AR;

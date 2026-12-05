@@ -5,7 +5,12 @@ import { useCallback } from "react";
 import { showErrorToast } from "../../../shared/notifications/toast.jsx";
 import { getAllSalonsApi } from "../api/salonApi.js";
 
-export default function useSalonShowcase() {
+/*
+ * Loads the active salons. Set `toastErrors: false` when the page shows the
+ * error inline (the public home page does this, so a guest does not get a red
+ * toast on the first screen).
+ */
+export default function useSalonShowcase({ toastErrors = true } = {}) {
   const getImages = (salon) => {
     return salon?.Images || salon?.images || [];
   };
@@ -19,10 +24,15 @@ export default function useSalonShowcase() {
     async (signal) => requireData(await getAllSalonsApi({ signal })) || [],
     [],
   );
-  const { data: salons, loading } = useQuery(loader, {
+  const {
+    data: salons,
+    loading,
+    error,
+    refetch,
+  } = useQuery(loader, {
     initialData: [],
-    onError: showErrorToast,
+    onError: toastErrors ? showErrorToast : undefined,
   });
 
-  return { getImages, formatTime, salons, loading };
+  return { getImages, formatTime, salons, loading, error, refetch };
 }

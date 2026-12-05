@@ -1,13 +1,15 @@
 import t from "../i18n/t.js";
 // The SalonHub comb-hub symbol: comb teeth radiating from one gold hub.
 // Drawn inline so it follows the light/dark theme colors.
-export function BrandMark({ className = "brand-logo-mark" }) {
+// `anchor` marks the header logo: the loading logo flies to it.
+export function BrandMark({ className = "brand-logo-mark", anchor = false }) {
   return (
     <svg
       className={className}
       viewBox="0 10 64 44"
       aria-hidden="true"
       focusable="false"
+      data-logo-anchor={anchor ? "" : undefined}
     >
       <g
         fill="none"
@@ -26,10 +28,10 @@ export function BrandMark({ className = "brand-logo-mark" }) {
   );
 }
 
-function BrandLogo({ showTagline = false }) {
+function BrandLogo({ showTagline = false, anchor = false }) {
   return (
     <span className="brand-logo">
-      <BrandMark />
+      <BrandMark anchor={anchor} />
       <span className="brand-logo-copy">
         <span className="brand-logo-name">
           Salon<span>hub</span>

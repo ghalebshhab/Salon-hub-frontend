@@ -404,8 +404,7 @@ body,
   font-weight: var(--weight-bold);
 }
 
-.empty-state,
-.loading {
+.empty-state {
   padding: 34px;
   text-align: center;
   color: var(--muted);
@@ -421,26 +420,6 @@ body,
 .empty-state h3 {
   color: var(--text);
   margin-top: 0;
-}
-
-.loading {
-  min-height: 240px;
-  display: grid;
-  place-items: center;
-  color: var(--text);
-}
-
-.loading .brand-logo {
-  gap: 14px;
-}
-
-.loading .brand-logo-mark {
-  width: 56px;
-  height: 56px;
-}
-
-.loading .brand-logo-name {
-  font-size: var(--text-3xl);
 }
 
 @media (max-width: 1000px) {
@@ -1533,8 +1512,7 @@ select {
   background: #111827;
 }
 
-.empty-state,
-.loading {
+.empty-state {
   padding: 34px;
   text-align: center;
   color: var(--muted);
@@ -1543,13 +1521,6 @@ select {
 .empty-state h3 {
   color: var(--text);
   margin-top: 0;
-}
-
-.loading {
-  min-height: 240px;
-  display: grid;
-  place-items: center;
-  font-weight: var(--weight-bold);
 }
 
 @media (max-width: 920px) {

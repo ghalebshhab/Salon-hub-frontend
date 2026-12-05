@@ -1,0 +1,267 @@
+/* The one loading state of the app: the logo in the middle of the screen,
+   which flies to the header logo when the data is ready. */
+
+.logo-loader-host {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: grid;
+  place-items: center;
+  cursor: progress;
+}
+
+.logo-loader-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--primary) 11%, transparent),
+      transparent 38%
+    ),
+    var(--bg);
+  transition: opacity 560ms cubic-bezier(0.4, 0, 0.2, 1) 180ms;
+}
+
+.logo-loader-host.is-action .logo-loader-backdrop {
+  background: color-mix(in srgb, var(--bg) 52%, transparent);
+  backdrop-filter: blur(6px) saturate(0.88);
+  -webkit-backdrop-filter: blur(6px) saturate(0.88);
+  animation: logoLoaderFadeIn 200ms ease-out both;
+}
+
+.logo-loader-host.is-leaving {
+  cursor: auto;
+  pointer-events: none;
+}
+
+.logo-loader-host.is-leaving .logo-loader-backdrop {
+  opacity: 0;
+}
+
+.logo-loader-center {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.logo-loader-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  animation: logoLoaderEnter 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft light behind the logo. */
+.logo-loader-glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  filter: blur(30px);
+  animation: logoLoaderGlow 2.2s ease-in-out infinite;
+}
+
+/* A thin light that turns around the logo. */
+.logo-loader-orbit {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 58%,
+    color-mix(in srgb, var(--primary) 65%, transparent) 86%,
+    var(--accent) 100%
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1.5px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1.5px)
+  );
+  animation: logoLoaderSpin 1.15s linear infinite;
+}
+
+/* The element that flies. Same square box as the header logo, so a plain
+   scale makes the two drawings match. */
+.logo-loader-flyer {
+  position: relative;
+  z-index: 1;
+  width: 112px;
+  height: 112px;
+  will-change: transform;
+}
+
+.logo-loader-host .logo-loader-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(
+    0 16px 26px color-mix(in srgb, var(--primary) 30%, transparent)
+  );
+  animation: logoLoaderBreathe 1.7s ease-in-out infinite;
+  transition: filter 300ms ease;
+}
+
+.logo-loader-host .logo-loader-mark .brand-logo-mark-hub {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logoLoaderHub 1.7s ease-in-out infinite;
+}
+
+.logo-loader-message {
+  position: absolute;
+  top: calc(100% + 34px);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 48px));
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  line-height: 1.4;
+  text-align: center;
+  animation: logoLoaderFadeIn 260ms ease-out 80ms both;
+  transition: opacity 180ms ease;
+}
+
+/* The flight: the extras fade, the logo stops breathing and moves. */
+.logo-loader-host.is-leaving .logo-loader-glow,
+.logo-loader-host.is-leaving .logo-loader-orbit,
+.logo-loader-host.is-leaving .logo-loader-message {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.logo-loader-host.is-leaving .logo-loader-mark,
+.logo-loader-host.is-leaving .logo-loader-mark .brand-logo-mark-hub {
+  animation: none;
+}
+
+.logo-loader-host.is-leaving .logo-loader-mark {
+  filter: none;
+}
+
+/* The header logo hides while the flying copy lands on it. */
+[data-logo-anchor].is-logo-landing {
+  visibility: hidden;
+}
+
+/* Keeps the page height while the page loads under the big logo. */
+.logo-loader-placeholder {
+  min-height: 62vh;
+}
+
+/* A part of a page that loads after the page shows. */
+.logo-loader-inline {
+  display: grid;
+  min-height: 160px;
+  padding: 24px;
+  place-items: center;
+}
+
+.logo-loader-inline.is-compact {
+  min-height: 56px;
+  padding: 10px;
+}
+
+.logo-loader-inline-mark {
+  width: 48px;
+  height: 48px;
+  animation: logoLoaderBreathe 1.7s ease-in-out infinite;
+}
+
+.logo-loader-inline.is-compact .logo-loader-inline-mark {
+  width: 30px;
+  height: 30px;
+}
+
+@keyframes logoLoaderEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes logoLoaderFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logoLoaderBreathe {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes logoLoaderHub {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes logoLoaderGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes logoLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .logo-loader-stage,
+  .logo-loader-flyer {
+    width: 92px;
+    height: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-loader-stage,
+  .logo-loader-glow,
+  .logo-loader-orbit,
+  .logo-loader-message,
+  .logo-loader-host .logo-loader-mark,
+  .logo-loader-host .logo-loader-mark .brand-logo-mark-hub,
+  .logo-loader-inline-mark,
+  .logo-loader-host.is-action .logo-loader-backdrop {
+    animation: none;
+  }
+
+  .logo-loader-backdrop {
+    transition-delay: 0ms;
+  }
+}

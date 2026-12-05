@@ -81,7 +81,7 @@ function Navbar({ onOpenMobile, mobileOpen = false, showAuthActions = true }) {
     >
       <div className="creative-navbar-inner">
         <Link to="/" className="creative-brand" aria-label={t("SalonHub home")}>
-          <BrandLogo />
+          <BrandLogo anchor />
         </Link>
         <div className="header-page-title" aria-hidden="true">
           {page && (

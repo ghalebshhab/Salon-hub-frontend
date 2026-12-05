@@ -1,11 +1,15 @@
-import { Suspense, useMemo } from "react";
+import { Suspense, useLayoutEffect, useMemo } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar.jsx";
 import SidebarNavigation from "./SidebarNavigation.jsx";
 import useNavigationState from "./useNavigationState.js";
 import Footer from "./Footer.jsx";
-import RouteSkeleton from "../routes/routeSkeletons.jsx";
+import LogoLoader from "../../shared/components/LogoLoader.jsx";
 import ErrorBoundary from "../../shared/components/ErrorBoundary.jsx";
+import {
+  holdPageLoading,
+  releasePageLoading,
+} from "../../shared/loading/pageLoadingStore.js";
 import { NotificationProvider } from "../../features/notifications/model/NotificationProvider.jsx";
 import useAuth from "../../shared/auth/useAuth.js";
 import ScrollManager from "./ScrollManager.jsx";
@@ -24,6 +28,17 @@ export default function AppLayout() {
   const navigation = useNavigationState();
   // Soft, eased mouse-wheel scrolling on every page (touch and reduced motion keep native scrolling).
   useSmoothWheel();
+  // Each new page opens a loading session before its parts start to load
+  // (layout effects run before normal effects). So every load of the new
+  // page joins the same logo, and the logo leaves only when all are done.
+  useLayoutEffect(() => {
+    const id = holdPageLoading();
+    const timer = window.setTimeout(() => releasePageLoading(id), 0);
+    return () => {
+      window.clearTimeout(timer);
+      releasePageLoading(id);
+    };
+  }, [location.pathname]);
   // Sign-in and recovery pages are focused tasks: no app sidebar or background.
   const authLayout = isAuthenticationRoute(location.pathname);
   const showAppBackground = !authLayout;
@@ -57,7 +72,7 @@ export default function AppLayout() {
             href="#main-content"
             onClick={(event) => {
               // Move focus without a hash navigation, which the router would
-              // treat as a page change and show the transition overlay.
+              // treat as a page change.
               event.preventDefault();
               document.getElementById("main-content")?.focus();
             }}
@@ -74,7 +89,7 @@ export default function AppLayout() {
           {!authLayout && <SidebarNavigation {...navigation} />}
           <main className="page-main" id="main-content" tabIndex={-1}>
             <ErrorBoundary resetKey={location.pathname}>
-              <Suspense fallback={<RouteSkeleton />}>
+              <Suspense fallback={<LogoLoader />}>
                 <div className="page-route-transition" key={location.pathname}>
                   <Outlet />
                 </div>

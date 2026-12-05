@@ -1,0 +1,105 @@
+/*
+ * Direction A ("Editorial Salon") for the footer and the error pages
+ * (404, no access, offline, server error). Uses the --ea-* tokens from
+ * editorial-a.css. The dark theme keeps its own footer background.
+ * Remove this file and its import to go back.
+ */
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top-color: color-mix(in srgb, var(--ea-champagne) 40%, var(--border));
+  background:
+    radial-gradient(
+      circle at 12% 0%,
+      color-mix(in srgb, var(--ea-blush) 80%, transparent),
+      transparent 36%
+    ),
+    linear-gradient(
+      145deg,
+      var(--ea-cream),
+      color-mix(in srgb, var(--ea-blush) 40%, var(--ea-cream))
+    );
+}
+
+.footer-accent {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--primary),
+    var(--ea-champagne),
+    transparent
+  );
+}
+
+.footer-intro h2 {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+.footer-intro h2::after {
+  display: block;
+  width: 120px;
+  height: 11px;
+  margin-top: 14px;
+  background:
+    linear-gradient(var(--ea-champagne), var(--ea-champagne)) top left / 100%
+      2px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--ea-champagne) 0 1.5px,
+        transparent 1.5px 8px
+      )
+      left 0 top 2px / 100% 9px no-repeat;
+  content: "";
+  mask-image: linear-gradient(90deg, #000 62%, transparent);
+}
+
+.footer-column a:hover {
+  color: var(--ea-ink);
+}
+
+/* ---------- Error pages ---------- */
+.ep-glow {
+  background:
+    radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--ea-blush) 85%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      closest-side at 70% 60%,
+      color-mix(in srgb, var(--ea-champagne) 22%, transparent),
+      transparent
+    );
+}
+
+/* The big error number: ink plum fading to champagne. */
+.ep-code span {
+  background: linear-gradient(
+    160deg,
+    var(--ea-ink) 15%,
+    var(--primary) 55%,
+    var(--ea-champagne) 95%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.ep-title {
+  color: var(--ea-ink);
+  font-weight: var(--weight-medium);
+}
+
+.ep-eyebrow-icon {
+  background: var(--ea-blush);
+}
+
+/* ---------- Arabic ---------- */
+:root[lang|="ar"] :is(.footer-intro h2, .ep-title) {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+:root[dir="rtl"] .footer-intro h2::after {
+  mask-image: linear-gradient(270deg, #000 62%, transparent);
+}

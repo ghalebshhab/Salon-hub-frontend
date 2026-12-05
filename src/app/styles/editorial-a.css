@@ -13,6 +13,17 @@
   --ea-blush: #e9d9cf;
   --ea-open: #2f7d5b;
   --ea-lift: 0 18px 44px rgba(59, 35, 53, 0.13);
+
+  /* Direction A on the app-wide theme tokens, so every page follows it:
+     cream page, warmer borders, champagne accent, softer corners.
+     The dark theme sets its own --bg, --border and --accent (higher
+     specificity), so these change the light theme only. */
+  --bg: #f6efe9;
+  --border: #e6d8cf;
+  --accent: #c9a27e;
+  --radius: 18px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
 }
 
 :root[data-theme="dark"] {

@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import { PAYMENT_METHODS, formatMoney } from "../model/payment.js";
 import t from "../../../shared/i18n/t.js";
 import useOverlayDialog from "../../../shared/hooks/useOverlayDialog.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 const ICONS = { CASH: Banknote, CLIQ: Smartphone };
 
@@ -62,7 +63,7 @@ export default function ChangePaymentMethodDialog({
         </p>
 
         {!options ? (
-          <p className="reject-modal-subtitle">{t("Loading…")}</p>
+          <LogoLoader variant="section" compact />
         ) : others.length === 0 ? (
           <p className="reject-modal-subtitle" role="status">
             {t("This salon accepts no other method for this booking.")}

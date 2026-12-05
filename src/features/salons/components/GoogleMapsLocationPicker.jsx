@@ -1,4 +1,3 @@
-import { LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { loadGoogleMaps } from "../../../shared/lib/googleMapsLoader.js";
 import {
@@ -8,6 +7,7 @@ import {
   JORDAN_MAP_BOUNDS,
 } from "../model/jordanMapLocation.js";
 import t from "../../../shared/i18n/t.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 const OVERVIEW_ZOOM = 8;
 const STREET_ZOOM = 17;
@@ -170,9 +170,12 @@ export default function GoogleMapsLocationPicker({
           aria-label={t("Map of Jordan. Click to place the salon pin.")}
         />
         {!ready && (
-          <div className="map-picker-loading" role="status">
-            <LoaderCircle className="spin" aria-hidden="true" />
-            {t("Loading Google Maps…")}
+          <div className="map-picker-loading">
+            <LogoLoader
+              variant="section"
+              compact
+              label={t("Loading Google Maps…")}
+            />
           </div>
         )}
       </div>

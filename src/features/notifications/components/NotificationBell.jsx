@@ -8,6 +8,7 @@ import {
 } from "../model/notification.js";
 import t from "../../../shared/i18n/t.js";
 import { notificationMessage } from "../model/notificationText.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 function NotificationBell() {
   const [open, setOpen] = useState(false);
@@ -117,9 +118,11 @@ function NotificationBell() {
             </button>
           </header>
           {loading && notifications.length === 0 ? (
-            <p className="notification-feedback">
-              {t("Loading notifications…")}
-            </p>
+            <LogoLoader
+              variant="section"
+              compact
+              label={t("Loading notifications…")}
+            />
           ) : error && notifications.length === 0 ? (
             <p className="notification-feedback notification-feedback-error">
               {error}

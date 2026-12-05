@@ -3,6 +3,7 @@ import { getTodayDate } from "../model/booking.js";
 import t from "../../../shared/i18n/t.js";
 import { useId } from "react";
 import useOverlayDialog from "../../../shared/hooks/useOverlayDialog.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 export default function RescheduleBookingDialog({
   booking,
@@ -78,9 +79,11 @@ export default function RescheduleBookingDialog({
         <div className="reject-input-group">
           <label>{t("Available times")}</label>
           {loading ? (
-            <p className="booking-time-message">
-              {t("Loading available times…")}
-            </p>
+            <LogoLoader
+              variant="section"
+              compact
+              label={t("Loading available times…")}
+            />
           ) : error ? (
             <p className="booking-time-message error">{error}</p>
           ) : slots.length === 0 ? (

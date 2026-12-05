@@ -2,6 +2,7 @@ import { Check, LoaderCircle, UserRoundPlus, X } from "lucide-react";
 import CommunityProfileLink from "./CommunityProfileLink.jsx";
 import { isCommunityActionBusy } from "../hooks/useCommunityAction.js";
 import t from "../../../shared/i18n/t.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 export default function FriendRequestsPanel({
   requests,
@@ -36,9 +37,11 @@ export default function FriendRequestsPanel({
         </span>
       </header>
       {loading ? (
-        <p className="community-network-loading" role="status">
-          {t("Checking for new requests…")}
-        </p>
+        <LogoLoader
+          variant="section"
+          compact
+          label={t("Checking for new requests…")}
+        />
       ) : requests.length ? (
         <ul className="community-request-list">
           {requests.map((request) => {

@@ -2,6 +2,7 @@ import { ArrowRight, Store } from "lucide-react";
 import { Link } from "react-router-dom";
 import CommunityAvatar from "./CommunityAvatar.jsx";
 import t from "../../../shared/i18n/t.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 export default function FollowedSalonsPanel({
   followedSalons,
@@ -20,9 +21,11 @@ export default function FollowedSalonsPanel({
         </h2>
       </header>
       {loading ? (
-        <p className="community-network-loading" role="status">
-          {t("Loading followed salons…")}
-        </p>
+        <LogoLoader
+          variant="section"
+          compact
+          label={t("Loading followed salons…")}
+        />
       ) : followedSalons.length ? (
         <ul className="community-salon-list">
           {followedSalons.map(({ salon }) => (

@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import useCommunityPostLikes from "../hooks/useCommunityPostLikes.js";
 import CommunityProfileLink from "./CommunityProfileLink.jsx";
 import t from "../../../shared/i18n/t.js";
+import LogoLoader from "../../../shared/components/LogoLoader.jsx";
 
 export default function CommunityLikesDialog({ postId, onClose }) {
   const { likes, loading, error } = useCommunityPostLikes(postId);
@@ -48,7 +49,9 @@ export default function CommunityLikesDialog({ postId, onClose }) {
           </button>
         </header>
         <div className="community-likes-list">
-          {loading && <p className="community-muted">{t("Loading likes…")}</p>}
+          {loading && (
+            <LogoLoader variant="section" compact label={t("Loading likes…")} />
+          )}
           {error && <p className="community-likes-error">{error}</p>}
           {!loading && !error && !likes.length && (
             <div className="community-likes-empty">

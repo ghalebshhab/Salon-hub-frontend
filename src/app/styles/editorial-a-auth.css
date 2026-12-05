@@ -1,0 +1,69 @@
+/*
+ * Direction A ("Editorial Salon") for sign in, register and the other
+ * auth screens. auth.css already has its own --auth-* tokens, so this file
+ * points them at the direction A colors and adds the comb line.
+ * Remove this file and its import to go back.
+ */
+.auth-experience {
+  --auth-gold: #c9a27e;
+  --auth-bg: #f6efe9;
+  --auth-elevated: #efe3da;
+  --auth-text: #3b2335;
+  --auth-border: #e6d8cf;
+  --auth-panel-bg:
+    radial-gradient(
+      circle at 12% 8%,
+      rgba(201, 162, 126, 0.2),
+      transparent 32%
+    ),
+    radial-gradient(circle at 92% 88%, rgba(233, 217, 207, 0.9), transparent 42%),
+    linear-gradient(145deg, #fbf6f2 0%, #f6efe9 55%, #f1e4da 100%);
+}
+
+:root[data-theme="dark"] .auth-experience {
+  --auth-gold: #d6b58f;
+}
+
+/* The story panel uses the deep ink plum. */
+.auth-story {
+  background: #3b2335;
+}
+
+.auth-story .auth-kicker {
+  color: #e2c4a3;
+}
+
+/* Comb line under the big headline, in champagne. */
+.auth-story h1::after {
+  display: block;
+  width: 170px;
+  height: 12px;
+  margin-top: 22px;
+  background:
+    linear-gradient(#c9a27e, #c9a27e) top left / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, #c9a27e 0 1.5px, transparent 1.5px 8px)
+      left 0 top 2px / 100% 10px no-repeat;
+  content: "";
+  mask-image: linear-gradient(90deg, #000 62%, transparent);
+}
+
+.auth-card-modern {
+  border-color: color-mix(in srgb, var(--auth-gold) 35%, var(--auth-border));
+  border-radius: 26px;
+}
+
+.auth-secondary-action,
+.auth-flow-status {
+  border-radius: 12px;
+}
+
+/* ---------- Arabic ---------- */
+:root[lang|="ar"] .auth-story h1,
+:root[lang|="ar"] .auth-heading h2 {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+:root[dir="rtl"] .auth-story h1::after {
+  mask-image: linear-gradient(270deg, #000 62%, transparent);
+}

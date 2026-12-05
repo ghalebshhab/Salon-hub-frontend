@@ -1,0 +1,208 @@
+/*
+ * Direction A ("Editorial Salon") for the other app pages: community,
+ * profile, careers and applications, notifications, settings, the owner
+ * and staff pages, and payments. The theme tokens in editorial-a.css
+ * already give them the cream page, warm borders and soft corners; this
+ * file adds the shared title style and a few page-specific touches.
+ * Remove this file and its import to go back.
+ */
+
+/* ---------- Page titles: ink color and the comb line ---------- */
+:is(
+  .community-workspace-v2 .community-header h1,
+  .employment-hero h1,
+  .candidate-applications-header h1,
+  .notifications-page-title h1,
+  .st-hero h1,
+  .owner-dashboard-header h1,
+  .pay-page-head h1,
+  .owner-editor-topbar h1,
+  .form-card h1,
+  .section-title h1,
+  .section-title h2
+) {
+  color: var(--ea-ink);
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+}
+
+:is(
+    .community-workspace-v2 .community-header h1,
+    .employment-hero h1,
+    .candidate-applications-header h1,
+    .notifications-page-title h1,
+    .st-hero h1,
+    .owner-dashboard-header h1,
+    .pay-page-head h1,
+    .owner-editor-topbar h1,
+    .form-card h1,
+    .section-title h1,
+    .section-title h2
+  )::after {
+  display: block;
+  width: 120px;
+  height: 11px;
+  margin-top: 12px;
+  background:
+    linear-gradient(var(--ea-champagne), var(--ea-champagne)) top left / 100%
+      2px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--ea-champagne) 0 1.5px,
+        transparent 1.5px 8px
+      )
+      left 0 top 2px / 100% 9px no-repeat;
+  content: "";
+  mask-image: linear-gradient(90deg, #000 62%, transparent);
+}
+
+/* Centered section titles get a centered comb. */
+.section-title:not(.left) :is(h1, h2)::after {
+  margin-inline: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent);
+}
+
+.community-workspace-v2 .community-header h1 em {
+  color: var(--primary);
+  font-style: italic;
+}
+
+/* ---------- Eyebrow labels ---------- */
+.eyebrow {
+  border-color: color-mix(in srgb, var(--ea-champagne) 45%, var(--border));
+  background: color-mix(in srgb, var(--ea-blush) 55%, var(--card));
+  color: var(--primary);
+}
+
+/* ---------- Cards: a soft lift on hover ---------- */
+/* card-hover.css already animates the shared cards; these are the rest. */
+:is(
+    .employment-card,
+    .candidate-directory-card,
+    .candidate-application-card,
+    .owner-customer-card,
+    .community-post-card
+  ) {
+  transition:
+    border-color var(--duration-base, 0.2s) ease,
+    box-shadow var(--duration-base, 0.2s) ease;
+}
+
+:is(
+    .feature-card,
+    .dashboard-card,
+    .info-card,
+    .hiring-card,
+    .employee-card,
+    .employment-card,
+    .candidate-directory-card,
+    .candidate-application-card,
+    .owner-customer-card
+  ):hover {
+  border-color: color-mix(in srgb, var(--ea-champagne) 60%, var(--border));
+  box-shadow: var(--ea-lift);
+}
+
+.empty-state {
+  border: 1px dashed color-mix(in srgb, var(--ea-champagne) 55%, var(--border));
+}
+
+/* ---------- Community ---------- */
+.community-page {
+  --community-radius: 20px;
+  --community-radius-small: 14px;
+}
+
+.community-tab.is-active {
+  color: var(--ea-ink);
+  background: color-mix(in srgb, var(--ea-blush) 85%, var(--card));
+  box-shadow: inset 0 -2px 0 var(--ea-champagne);
+}
+
+.community-post-card:hover {
+  border-color: color-mix(in srgb, var(--ea-champagne) 45%, var(--border));
+}
+
+/* Profile: name and big numbers in ink. */
+.pf-title h1,
+.pf-stats dd,
+.pf-about > h2 {
+  color: var(--ea-ink);
+}
+
+/* ---------- Careers and applications ---------- */
+.employment-status,
+.application-status-pill {
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.application-filter-bar {
+  border-color: color-mix(in srgb, var(--ea-champagne) 40%, var(--border));
+}
+
+/* ---------- Owner and staff pages ---------- */
+.owner-stat-card,
+.owner-panel,
+.pay-kpi,
+.pay-panel,
+.plan-card,
+.st-section {
+  border-color: color-mix(in srgb, var(--ea-champagne) 28%, var(--border));
+}
+
+.owner-stat-card strong,
+.pay-kpi-value {
+  color: var(--ea-ink);
+}
+
+/* ---------- Arabic ---------- */
+:root[lang|="ar"]
+  :is(
+    .community-workspace-v2 .community-header h1,
+    .employment-hero h1,
+    .candidate-applications-header h1,
+    .notifications-page-title h1,
+    .st-hero h1,
+    .owner-dashboard-header h1,
+    .pay-page-head h1,
+    .owner-editor-topbar h1,
+    .form-card h1,
+    .section-title h1,
+    .section-title h2
+  ) {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+:root[lang|="ar"] .community-workspace-v2 .community-header h1 em {
+  font-style: normal;
+}
+
+:root[dir="rtl"]
+  :is(
+    .community-workspace-v2 .community-header h1,
+    .employment-hero h1,
+    .candidate-applications-header h1,
+    .notifications-page-title h1,
+    .st-hero h1,
+    .owner-dashboard-header h1,
+    .pay-page-head h1,
+    .owner-editor-topbar h1,
+    .form-card h1,
+    .section-title.left h1,
+    .section-title.left h2
+  )::after {
+  mask-image: linear-gradient(270deg, #000 62%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+      .employment-card,
+      .candidate-directory-card,
+      .candidate-application-card,
+      .owner-customer-card,
+      .community-post-card
+    ) {
+    transition: none;
+  }
+}
